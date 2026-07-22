@@ -194,29 +194,29 @@ export function BillingSystem() {
   const grandTotal = items.reduce((sum, item) => sum + item.total, 0);
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
+    <div className="min-h-screen bg-background p-3 sm:p-4 md:p-6 lg:p-8">
       <div className="max-w-[1600px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center"
+          className="mb-5 sm:mb-8 text-center"
         >
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-1">
             Yummy Restaurant
           </h1>
-          <p className="text-muted-foreground">Billing System</p>
+          <p className="text-sm text-muted-foreground">Billing System</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {/* Left Panel - Enter Details */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
-            className="lg:col-span-1"
+            className="md:col-span-1"
           >
-            <div className="bg-card border border-card-border rounded-lg p-6 shadow-lg">
-              <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
+            <div className="bg-card border border-card-border rounded-lg p-4 sm:p-6 shadow-lg">
+              <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-primary" />
                 Enter Details
               </h2>
@@ -311,13 +311,13 @@ export function BillingSystem() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-4">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-4">
                   <Button
                     data-testid="button-add-item"
                     onClick={handleAddItem}
                     className="w-full"
                   >
-                    <Plus className="w-4 h-4 mr-2" />
+                    <Plus className="w-4 h-4 mr-1 sm:mr-2" />
                     Add
                   </Button>
                   <Button
@@ -326,7 +326,7 @@ export function BillingSystem() {
                     variant="secondary"
                     className="w-full"
                   >
-                    <Trash2 className="w-4 h-4 mr-2" />
+                    <Trash2 className="w-4 h-4 mr-1 sm:mr-2" />
                     Clear
                   </Button>
                   <Button
@@ -335,7 +335,7 @@ export function BillingSystem() {
                     variant="outline"
                     className="w-full"
                   >
-                    <RotateCcw className="w-4 h-4 mr-2" />
+                    <RotateCcw className="w-4 h-4 mr-1 sm:mr-2" />
                     Reset
                   </Button>
                   <Button
@@ -344,7 +344,7 @@ export function BillingSystem() {
                     variant="default"
                     className="w-full"
                   >
-                    <Receipt className="w-4 h-4 mr-2" />
+                    <Receipt className="w-4 h-4 mr-1 sm:mr-2" />
                     Generate
                   </Button>
                   <Button
@@ -362,7 +362,7 @@ export function BillingSystem() {
           </motion.div>
 
           {/* Right Panels */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="md:col-span-1 lg:col-span-2 space-y-4 md:space-y-6">
             {/* Calculator */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}

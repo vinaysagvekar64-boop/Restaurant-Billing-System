@@ -59,16 +59,16 @@ export function Calculator() {
   ];
 
   return (
-    <div className="bg-card border border-card-border rounded-lg p-6 shadow-lg">
-      <h2 className="text-xl font-semibold mb-4">Calculator</h2>
+    <div className="bg-card border border-card-border rounded-lg p-4 sm:p-6 shadow-lg">
+      <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">Calculator</h2>
       
-      <div className="bg-muted rounded-lg p-4 mb-4 font-mono text-2xl text-right overflow-x-auto border border-border">
-        <div data-testid="text-calculator-display" className="min-h-[2rem]">
+      <div className="bg-muted rounded-lg p-3 sm:p-4 mb-3 sm:mb-4 font-mono text-xl sm:text-2xl text-right overflow-x-auto border border-border">
+        <div data-testid="text-calculator-display" className="min-h-[1.75rem] sm:min-h-[2rem]">
           {expression}
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
         {buttons.flat().map((btn, idx) => (
           <motion.div
             key={btn}
@@ -80,7 +80,7 @@ export function Calculator() {
               data-testid={`button-calc-${btn}`}
               onClick={() => handleButtonClick(btn)}
               variant={btn === '=' ? 'default' : 'secondary'}
-              className={`w-full h-14 text-lg font-semibold font-mono ${
+              className={`w-full h-10 sm:h-12 md:h-14 text-base sm:text-lg font-semibold font-mono ${
                 btn === '=' ? 'bg-primary hover:bg-primary/90' : ''
               }`}
             >
@@ -94,7 +94,7 @@ export function Calculator() {
         data-testid="button-calc-clear"
         onClick={() => handleButtonClick('C')}
         variant="outline"
-        className="w-full mt-2 h-12 font-semibold"
+        className="w-full mt-1.5 sm:mt-2 h-10 sm:h-12 font-semibold"
       >
         Clear
       </Button>

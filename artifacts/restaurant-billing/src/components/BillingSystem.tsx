@@ -50,8 +50,8 @@ export function BillingSystem() {
   
   // Item input fields
   const [itemName, setItemName] = useState('');
-  const [itemQty, setItemQty] = useState(1);
-  const [itemCost, setItemCost] = useState(0);
+  const [itemQty, setItemQty] = useState('');
+  const [itemCost, setItemCost] = useState('');
   
   // Bill state
   const [items, setItems] = useState<BillItem[]>([]);
@@ -69,7 +69,10 @@ export function BillingSystem() {
       return;
     }
     
-    if (itemQty <= 0) {
+    const parsedQty = parseInt(itemQty);
+    const parsedCost = parseFloat(itemCost);
+
+    if (!itemQty || isNaN(parsedQty) || parsedQty <= 0) {
       toast({
         title: 'Invalid quantity',
         description: 'Quantity must be greater than 0.',
@@ -78,7 +81,7 @@ export function BillingSystem() {
       return;
     }
     
-    if (itemCost <= 0) {
+    if (!itemCost || isNaN(parsedCost) || parsedCost <= 0) {
       toast({
         title: 'Invalid cost',
         description: 'Cost must be greater than 0.',
@@ -89,9 +92,9 @@ export function BillingSystem() {
     
     const newItem: BillItem = {
       name: itemName,
-      qty: itemQty,
-      cost: itemCost,
-      total: itemQty * itemCost,
+      qty: parsedQty,
+      cost: parsedCost,
+      total: parsedQty * parsedCost,
     };
     
     setItems([...items, newItem]);
@@ -103,14 +106,14 @@ export function BillingSystem() {
     
     // Clear item fields after adding
     setItemName('');
-    setItemQty(1);
-    setItemCost(0);
+    setItemQty('');
+    setItemCost('');
   };
 
   const handleClearItem = () => {
     setItemName('');
-    setItemQty(1);
-    setItemCost(0);
+    setItemQty('');
+    setItemCost('');
   };
 
   const handleReset = () => {
@@ -291,7 +294,8 @@ export function BillingSystem() {
                           type="number"
                           min="1"
                           value={itemQty}
-                          onChange={(e) => setItemQty(parseInt(e.target.value) || 1)}
+                          placeholder="0"
+                          onChange={(e) => setItemQty(e.target.value)}
                         />
                       </div>
 
@@ -304,7 +308,8 @@ export function BillingSystem() {
                           min="0"
                           step="0.01"
                           value={itemCost}
-                          onChange={(e) => setItemCost(parseFloat(e.target.value) || 0)}
+                          placeholder="0.00"
+                          onChange={(e) => setItemCost(e.target.value)}
                         />
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -57,8 +57,6 @@ export function BillingSystem() {
   const [items, setItems] = useState<BillItem[]>([]);
   const [billGenerated, setBillGenerated] = useState(false);
   
-  const billPreviewRef = useRef<HTMLDivElement>(null);
-
   const handleAddItem = () => {
     if (!itemName.trim()) {
       toast({
@@ -122,8 +120,8 @@ export function BillingSystem() {
     setCustomerContact('');
     setDate(formatDate());
     setItemName('');
-    setItemQty(1);
-    setItemCost(0);
+    setItemQty('');
+    setItemCost('');
     setItems([]);
     setBillGenerated(false);
     
@@ -382,7 +380,7 @@ export function BillingSystem() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              ref={billPreviewRef}
+
             >
               <BillPreview
                 billNumber={billNumber}

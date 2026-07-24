@@ -1,0 +1,43 @@
+Please restructure and prepare my existing Restaurant Billing System project for successful deployment on Netlify.
+
+Important requirements:
+
+1. Do NOT change the existing UI design, functionality, business logic, or features.
+2. Analyze the entire existing project and identify the current framework and build system.
+3. Organize the project into a clean, production-ready structure suitable for Netlify deployment.
+4. Ensure the application has the correct entry point, such as index.html, in the appropriate location.
+5. If this is a React + TypeScript + Vite project:
+   - Use the standard Vite structure.
+   - Keep the source code inside src/.
+   - Ensure src/main.tsx correctly loads the application.
+   - Ensure index.html is in the project root.
+   - Configure the build output to dist/.
+6. Create or update package.json with correct scripts:
+   - npm run dev
+   - npm run build
+   - npm run preview
+7. Ensure the production build works successfully using:
+   npm run build
+8. Configure Netlify deployment correctly:
+   - Build command: npm run build
+   - Publish directory: dist
+9. Create a netlify.toml file in the project root with the correct build configuration.
+10. If the application uses React Router or client-side routing, configure Netlify redirects so that all routes correctly load index.html.
+11. Remove unnecessary deployment files and folders that should not be uploaded, such as node_modules, .git, cache files, temporary files, and unnecessary Replit-specific files, while keeping required configuration files.
+12. Make sure all assets, images, CSS, JavaScript/TypeScript files, and dependencies use correct relative paths and work after production build.
+13. Check for broken imports, missing dependencies, incorrect file paths, and TypeScript/build errors.
+14. Do not hardcode secrets or API keys. Use environment variables where required.
+15. After restructuring, run the production build and fix ALL build errors.
+16. Verify that the final project can be deployed directly to Netlify using:
+   npm install
+   npm run build
+
+At the end, provide:
+- Final project folder structure
+- Exact Netlify Build Command
+- Exact Netlify Publish Directory
+- Any required environment variables
+- Confirmation that npm run build succeeds
+- Instructions for deploying the project to Netlify
+
+The final project must be production-ready and optimized for Netlify deployment.
